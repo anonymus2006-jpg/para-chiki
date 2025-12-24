@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor Navideña</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Animación de estrellas fugaces */
+        
+        .estrella-fugaz {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 150;
+        }
+        /* Animación de brillo en emojis */
+        
+        .emoji-brillo {
+            animation: brillo-emoji 2.5s infinite alternate;
+        }
+        
+        @keyframes brillo-emoji {
+            0% {
+                filter: brightness(1.1);
+            }
+            100% {
+                filter: brightness(2.2) drop-shadow(0 0 8px #ffd700);
+            }
+        }
+        /* Animación de latido en corazones */
+        
+        .latido {
+            animation: latido 1.2s infinite;
+        }
+        
+        @keyframes latido {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            10% {
+                transform: scale(1.2);
+            }
+            20% {
+                transform: scale(0.95);
+            }
+            30% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1.25);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+        }
+        /* Animación de entrada para mensaje especial */
+        
+        .mensaje-especial {
+            animation: entrada-mensaje 2.2s cubic-bezier(.68, -0.55, .27, 1.55);
+            font-size: 1.3em;
+            color: #d7263d;
+            font-family: 'Great Vibes', cursive;
+            text-shadow: 0 0 8px #fff, 0 0 2px #d7263d44;
+            margin: 18px 0;
+        }
+        
+        @keyframes entrada-mensaje {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) translateY(-40px);
+            }
+            80% {
+                opacity: 1;
+                transform: scale(1.05) translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        /* Animación de guirnalda de luces parpadeantes extra */
+        
+        .guirnalda-luces {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            z-index: 250;
+            pointer-events: none;
+            padding: 8px 0;
+        }
+        
+        .guirnalda-luces span {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            margin: 0 6px;
+            box-shadow: 0 0 16px 4px #fff8;
+            display: inline-block;
+            animation: parpadeo-luz 1.2s infinite alternate;
+        }
+        
+        .guirnalda-luces span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .guirnalda-luces span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        .guirnalda-luces span:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+        
+        .guirnalda-luces span:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+        
+        .guirnalda-luces span:nth-child(6) {
+            animation-delay: 1s;
+        }
+        
+        .guirnalda-luces span:nth-child(7) {
+            animation-delay: 1.2s;
+        }
+        
+        .guirnalda-luces span:nth-child(8) {
+            animation-delay: 1.4s;
+        }
+        
+        .guirnalda-luces span:nth-child(9) {
+            animation-delay: 1.6s;
+        }
+        
+        .guirnalda-luces span:nth-child(10) {
+            animation-delay: 1.8s;
+        }
+        /* Animación de entrada para la carta */
+        
+        .carta-animada {
+            animation: entrada-carta 1.5s cubic-bezier(.68, -0.55, .27, 1.55), vibrar-carta 1.8s infinite alternate;
+            box-shadow: 0 0 40px 10px #ffd70088, 0 0 0 8px #fff8;
+            border-radius: 24px;
+            border: 4px solid #ffd700;
+            background: linear-gradient(135deg, #fffbe6 0%, #ffe0e9 100%);
+            position: relative;
+        }
+        
+        @keyframes vibrar-carta {
+            0% {
+                transform: scale(1) rotate(-1deg);
+            }
+            20% {
+                transform: scale(1.01) rotate(1deg);
+            }
+            40% {
+                transform: scale(1.02) rotate(-2deg);
+            }
+            60% {
+                transform: scale(1.01) rotate(2deg);
+            }
+            80% {
+                transform: scale(1.02) rotate(-1deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        
+        @keyframes entrada-carta {
+            0% {
+                transform: scale(0.7) translateY(-80px) rotate(-8deg);
+                opacity: 0;
+            }
+            80% {
+                transform: scale(1.05) translateY(10px) rotate(2deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) translateY(0) rotate(0);
+                opacity: 1;
+            }
+        }
+        /* Efecto de resplandor navideño en la carta */
+        
+        .carta-animada:after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 120%;
+            height: 120%;
+            pointer-events: none;
+            background: radial-gradient(circle, #fff7 0%, #fff0 70%);
+            opacity: 0.5;
+            transform: translate(-50%, -50%) scale(1.1);
+            border-radius: 30px;
+            z-index: 1;
+            animation: resplandor 2.5s infinite alternate;
+        }
+        
+        @keyframes resplandor {
+            0% {
+                opacity: 0.4;
+            }
+            100% {
+                opacity: 0.7;
+            }
+        }
+        /* Destellos animados en decoraciones */
+        
+        .decoracion span,
+        .guirnalda span {
+            position: relative;
+        }
+        
+        .decoracion span::after,
+        .guirnalda span::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 0.5em;
+            height: 0.5em;
+            background: radial-gradient(circle, #fff 60%, #fff0 100%);
+            border-radius: 50%;
+            opacity: 0.7;
+            transform: translate(-50%, -50%) scale(0.7);
+            pointer-events: none;
+            animation: destello 2.2s infinite alternate;
+        }
+        
+        .decoracion span:nth-child(2)::after,
+        .guirnalda span:nth-child(2)::after {
+            animation-delay: 0.7s;
+        }
+        
+        .decoracion span:nth-child(3)::after,
+        .guirnalda span:nth-child(3)::after {
+            animation-delay: 1.2s;
+        }
+        
+        .decoracion span:nth-child(4)::after,
+        .guirnalda span:nth-child(4)::after {
+            animation-delay: 1.7s;
+        }
+        
+        @keyframes destello {
+            0% {
+                opacity: 0.2;
+                transform: translate(-50%, -50%) scale(0.7);
+            }
+            60% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 0.2;
+                transform: translate(-50%, -50%) scale(0.7);
+            }
+        }
+        /* Efecto de brillo en el título de la carta */
+        
+        .carta-cuerpo h1 {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carta-cuerpo h1::after {
+            content: '';
+            position: absolute;
+            left: -60%;
+            top: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent 60%, #fff8 80%, transparent 100%);
+            transform: skewX(-25deg);
+            animation: brillo-titulo 2.8s infinite linear;
+        }
+        
+        @keyframes brillo-titulo {
+            0% {
+                left: -60%;
+            }
+            100% {
+                left: 110%;
+            }
+        }
+        /* Copos de nieve animados */
+        
+        .snow {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 100;
+        }
+        /* Guirnalda navideña */
+        
+        .guirnalda {
+            width: 100vw;
+            min-width: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 200;
+            pointer-events: none;
+        }
+        
+        .guirnalda span {
+            font-size: 2.2em;
+            margin: 0 2px;
+            filter: drop-shadow(0 2px 2px #fff8);
+            animation: balanceo 2.5s infinite ease-in-out alternate;
+            display: inline-block;
+        }
+        
+        .guirnalda span:nth-child(2n) {
+            animation-delay: 0.7s;
+        }
+        
+        .guirnalda span:nth-child(3n) {
+            animation-delay: 1.2s;
+        }
+        
+        .guirnalda span:nth-child(4n) {
+            animation-delay: 1.7s;
+        }
+        
+        @keyframes balanceo {
+            0% {
+                transform: rotate(-8deg);
+            }
+            100% {
+                transform: rotate(8deg);
+            }
+        }
+        
+        body {
+            background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .carta-animada {
+            width: 650px;
+            max-width: 98vw;
+            height: 520px;
+            max-height: 92vh;
+            perspective: 1200px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 60px;
+            margin-bottom: 30px;
+        }
+        
+        .carta {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(.86, 0, .07, 1);
+        }
+        
+        .carta.abierta {
+            transform: rotateX(180deg);
+        }
+        
+        .carta-tapa {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, #fffbe6 60%, #ffe0e9 100%);
+            border-radius: 22px 22px 14px 14px;
+            box-shadow: 0 0 24px 6px #ffd70088, 0 0 0 4px #fff8;
+            backface-visibility: hidden;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 30px;
+            border: 3px solid #ffd700;
+            overflow: hidden;
+            background-image: linear-gradient(120deg, #fffbe6 60%, #ffe0e9 100%), url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+        }
+        
+        .carta-tapa::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 70px;
+            background: url('https://cdn-icons-png.flaticon.com/512/616/616490.png') no-repeat center/contain, url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+            margin-top: 18px;
+        }
+        
+        .carta-tapa .decoracion {
+            margin-bottom: 10px;
+        }
+        
+        .carta-tapa h2 {
+            font-family: 'Great Vibes', cursive;
+            color: #d7263d;
+            font-size: 2em;
+            margin: 0;
+            text-shadow: 1px 1px 6px #fff, 0 0 2px #d7263d44;
+        }
+        
+        .carta-cuerpo {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fffbe6 0%, #ffe0e9 100%);
+            border-radius: 22px;
+            box-shadow: 0 0 32px 8px #ffd70088, 0 0 0 4px #fff8;
+            backface-visibility: hidden;
+            transform: rotateX(180deg);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 32px 20px 20px 20px;
+            text-align: center;
+            border: 3px solid #ffd700;
+            overflow-y: auto;
+            background-image: linear-gradient(135deg, #fffbe6 0%, #ffe0e9 100%), url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+            max-height: 100%;
+            min-height: 0;
+        }
+        /* Efecto de brillo animado en el borde de la carta */
+        
+        .carta-animada::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            border: 4px solid #ffd700;
+            box-shadow: 0 0 40px 10px #ffd70088, 0 0 0 8px #fff8;
+            pointer-events: none;
+            animation: borde-brillante 2.5s infinite alternate;
+            z-index: 2;
+        }
+        
+        @keyframes borde-brillante {
+            0% {
+                filter: brightness(1.1);
+            }
+            100% {
+                filter: brightness(1.7);
+            }
+        }
+        
+        .carta-cuerpo h1 {
+            font-family: 'Great Vibes', cursive;
+            color: #d7263d;
+            font-size: 2.1em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 6px #fff, 0 0 2px #d7263d44;
+        }
+        
+        .mensaje {
+            color: #333;
+            font-size: 1.08em;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .navidad {
+            margin-top: 8px;
+            font-size: 1em;
+            color: #2e8b57;
+            font-weight: bold;
+            text-shadow: 1px 1px 6px #fff, 0 0 2px #2e8b5744;
+        }
+        
+        .decoracion {
+            margin: 8px 0 8px 0;
+        }
+        
+        .decoracion span {
+            font-size: 2em;
+            margin: 0 4px;
+            filter: drop-shadow(0 1px 2px #fff8);
+        }
+        
+        @media (max-width: 1100px) {
+            .carta-animada {
+                width: 98vw;
+                height: 62vw;
+                min-height: 220px;
+                max-width: 99vw;
+            }
+            .carta-tapa,
+            .carta-cuerpo {
+                font-size: 1em;
+            }
+        }
+        
+        @media (max-width: 700px) {
+            .carta-animada {
+                width: 99vw;
+                height: 70vw;
+                min-height: 160px;
+                margin-top: 80px;
+            }
+            .carta-tapa,
+            .carta-cuerpo {
+                font-size: 0.97em;
+            }
+            .guirnalda span {
+                font-size: 1.3em;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .carta-animada {
+                min-height: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Estrellas fugaces -->
+    <canvas class="estrella-fugaz" id="estrellaFugaz"></canvas>
+    <!-- Guirnalda de luces extra -->
+    <div class="guirnalda-luces">
+        <span style="background:#ff0;"></span>
+        <span style="background:#f00;"></span>
+        <span style="background:#0f0;"></span>
+        <span style="background:#0ff;"></span>
+        <span style="background:#f0f;"></span>
+        <span style="background:#fa0;"></span>
+        <span style="background:#fff;"></span>
+        <span style="background:#0f0;"></span>
+        <span style="background:#f00;"></span>
+        <span style="background:#ff0;"></span>
+    </div>
+    <div class="guirnalda">
+        <span>🎀</span><span>🎄</span><span>🧑‍🎄</span><span>✨</span><span>🎁</span><span>❄️</span><span>⛄</span><span>🌟</span><span>🎅</span><span>🎀</span>
+        <span>🕯️</span><span>🍪</span><span>🦌</span><span>🧦</span><span>🪅</span><span>🎉</span><span>🎊</span><span>🧸</span><span>🥂</span><span>🍷</span>
+    </div>
+    <!-- Luces navideñas animadas -->
+    <div class="luces-navidad">
+        <span style="background:#ff0;"></span>
+        <span style="background:#f00;"></span>
+        <span style="background:#0f0;"></span>
+        <span style="background:#0ff;"></span>
+        <span style="background:#f0f;"></span>
+        <span style="background:#fa0;"></span>
+        <span style="background:#fff;"></span>
+        <span style="background:#0f0;"></span>
+        <span style="background:#f00;"></span>
+        <span style="background:#ff0;"></span>
+    </div>
+    <canvas class="snow" id="snow"></canvas>
+    <video id="videoChiki" src="chiki.mp4" style="display:none" preload="auto" loop></video>
+    <div class="carta-animada" id="cartaAnimada">
+        <!-- Imagen decorativa eliminada por no mostrarse -->
+        <div class="carta" id="carta">
+            <div class="carta-tapa">
+                <!-- Imagen decorativa eliminada por no mostrarse -->
+                <div class="decoracion">
+                    <span class="emoji-brillo">🎄</span><span>❄️</span><span class="emoji-brillo">🎁</span><span class="latido">❤️</span><span>🦌</span><span>🧦</span><span>🎉</span><span>🎊</span>
+                </div>
+                <h2>¡Haz clic para abrir!</h2>
+            </div>
+            <div class="carta-cuerpo">
+                <div class="decoracion">
+                    <span class="emoji-brillo">🎄</span><span>❄️</span><span class="emoji-brillo">🎁</span><span class="latido">❤️</span><span>🦌</span><span>🧦</span><span>🎉</span><span>🎊</span>
+                </div>
+                <h1>Mi Amor, ¡Feliz Navidad! <span style="font-size:1.2em;">🎅🌟🎄✨🎁</span></h1>
+                <div class="mensaje">
+                    <span style="display:block; font-weight:bold; color:#d7263d;">Quiero que sepas que…</span> Juntos o no...<br> Hablemos o no...<br> Nos veamos o no...<br> Enojado o no...<br> Peleado o no...<br> Novios o no...<br> Bloqueado o no...<br>
+                    <span style="font-size:1.3em;">🎄✨🎁❤️🦌🧦🍪🕯️🎉🎊🧸🥂🍷</span><br> siempre tendrás un lugar muy especial en mi corazón, eres la parte más bonita de mi vida, y aunque el tiempo pase o la distancia duela, mi amor por ti nunca cambia.<br>                    Cuando uno ama de verdad, ama aun cuando duele, aun cuando tienes que hacerte un lado, pero nunca deja de volver a intentarlo, si tengo que esperar, esperaré, porque todo este amor lo hago con la esperanza de que un día tengamos por
+                    fin nuestro futuro.
+                    <br>
+                    <span style="display:block; font-weight:bold; color:#2e8b57;">FELIZ NAVIDAD MI CHIQUITA <span style="font-size:1.2em;">🎅🌟🎄✨🎁</span></span>
+                </div>
+                <div style="font-size:2em;">💌🎄✨🎁❤️🦌🧦🍪🕯️🎉🎊🧸🥂🍷</div>
+                <div style="font-size:2em; text-align:center; margin:10px 0;">
+                    <span class="emoji-brillo">💌</span>
+                    <span class="emoji-brillo">🎄</span>
+                    <span class="emoji-brillo">✨</span>
+                    <span class="emoji-brillo">🎁</span>
+                    <span class="latido">❤️</span>
+                    <span>🦌</span>
+                    <span>🧦</span>
+                    <span>🍪</span>
+                    <span>🕯️</span>
+                    <span>🎉</span>
+                    <span>🎊</span>
+                    <span>🧸</span>
+                    <span>🥂</span>
+                    <span>🍷</span>
+                </div>
+                <div class="decoracion">
+                    <span>✨</span><span>🌟</span><span>⛄</span><span>🎅</span><span>🦌</span><span>🧦</span><span>🍪</span><span>🕯️</span><span>🎉</span><span>🎊</span><span>🧸</span><span>🥂</span><span>🍷</span>
+                </div>
+            </div>
+        </div>
+        <!-- Imagen de fondo eliminada por no mostrarse -->
+    </div>
+    <style>
+        .luces-navidad {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            z-index: 250;
+            pointer-events: none;
+            padding: 8px 0;
+        }
+        
+        .luces-navidad span {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            margin: 0 6px;
+            box-shadow: 0 0 16px 4px #fff8;
+            display: inline-block;
+            animation: parpadeo-luz 1.2s infinite alternate;
+        }
+        
+        .luces-navidad span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .luces-navidad span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        .luces-navidad span:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+        
+        .luces-navidad span:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+        
+        .luces-navidad span:nth-child(6) {
+            animation-delay: 1s;
+        }
+        
+        .luces-navidad span:nth-child(7) {
+            animation-delay: 1.2s;
+        }
+        
+        .luces-navidad span:nth-child(8) {
+            animation-delay: 1.4s;
+        }
+        
+        .luces-navidad span:nth-child(9) {
+            animation-delay: 1.6s;
+        }
+        
+        .luces-navidad span:nth-child(10) {
+            animation-delay: 1.8s;
+        }
+        
+        @keyframes parpadeo-luz {
+            0% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 1;
+                filter: brightness(1.5);
+            }
+        }
+    </style>
+    <script>
+        // Estrellas fugaces animadas
+        const estrellaFugaz = document.getElementById('estrellaFugaz');
+        const ctxEstrella = estrellaFugaz.getContext('2d');
+        let estrellas = [];
+
+        function resizeEstrella() {
+            estrellaFugaz.width = window.innerWidth;
+            estrellaFugaz.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeEstrella);
+
+        function crearEstrellas() {
+            estrellas = Array.from({
+                length: 6
+            }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight * 0.3,
+                dx: Math.random() * 2 + 1,
+                dy: Math.random() * 0.5 + 0.2,
+                r: Math.random() * 2 + 1,
+                alpha: 1
+            }));
+        }
+
+        function dibujarEstrellas() {
+            ctxEstrella.clearRect(0, 0, estrellaFugaz.width, estrellaFugaz.height);
+            estrellas.forEach(e => {
+                ctxEstrella.save();
+                ctxEstrella.globalAlpha = e.alpha;
+                ctxEstrella.beginPath();
+                ctxEstrella.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+                ctxEstrella.fillStyle = '#fff';
+                ctxEstrella.shadowColor = '#ffd700';
+                ctxEstrella.shadowBlur = 12;
+                ctxEstrella.fill();
+                ctxEstrella.restore();
+                e.x += e.dx;
+                e.y += e.dy;
+                e.alpha -= 0.008;
+                if (e.x > window.innerWidth || e.y > window.innerHeight || e.alpha < 0.1) {
+                    e.x = Math.random() * window.innerWidth * 0.2;
+                    e.y = Math.random() * window.innerHeight * 0.3;
+                    e.dx = Math.random() * 2 + 1;
+                    e.dy = Math.random() * 0.5 + 0.2;
+                    e.r = Math.random() * 2 + 1;
+                    e.alpha = 1;
+                }
+            });
+        }
+
+        function loopEstrellas() {
+            dibujarEstrellas();
+            requestAnimationFrame(loopEstrellas);
+        }
+        resizeEstrella();
+        crearEstrellas();
+        loopEstrellas();
+        // Copos de nieve animados
+        const snow = document.getElementById('snow');
+        const ctx = snow.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let flakes = [];
+
+        function resizeSnow() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            snow.width = width;
+            snow.height = height;
+        }
+        window.addEventListener('resize', resizeSnow);
+
+        function createFlakes() {
+            flakes = Array.from({
+                length: 40
+            }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2 + 1.2,
+                d: Math.random() * 0.7 + 0.4
+            }));
+        }
+
+        function drawFlakes() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.beginPath();
+            for (let i = 0; i < flakes.length; i++) {
+                let f = flakes[i];
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            moveFlakes();
+        }
+
+        function moveFlakes() {
+            for (let i = 0; i < flakes.length; i++) {
+                let f = flakes[i];
+                f.y += f.d;
+                if (f.y > height) {
+                    flakes[i] = {
+                        x: Math.random() * width,
+                        y: -5,
+                        r: f.r,
+                        d: f.d
+                    };
+                }
+            }
+        }
+
+        let snowActive = true;
+
+        function snowLoop() {
+            if (!snowActive) return;
+            drawFlakes();
+            requestAnimationFrame(snowLoop);
+        }
+        resizeSnow();
+        createFlakes();
+        setTimeout(() => snowLoop(), 100);
+        const cartaAnimada = document.getElementById('cartaAnimada');
+        const carta = document.getElementById('carta');
+        const videoChiki = document.getElementById('videoChiki');
+        let chikiPlayed = false;
+        cartaAnimada.addEventListener('click', function(e) {
+            e.preventDefault();
+            carta.classList.toggle('abierta');
+            if (!chikiPlayed && carta.classList.contains('abierta')) {
+                videoChiki.currentTime = 0;
+                videoChiki.volume = 1;
+                videoChiki.play();
+                chikiPlayed = true;
+            }
+        });
+        // Optimización: pausa copos de nieve si la ventana está oculta
+        document.addEventListener('visibilitychange', () => {
+            snowActive = !document.hidden;
+            if (snowActive) snowLoop();
+        });
+    </script>
+</body>
+
+</html>
